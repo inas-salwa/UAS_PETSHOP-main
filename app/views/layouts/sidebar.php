@@ -14,10 +14,6 @@ $menus = [
         'label' => 'Pesanan',
         'url' => 'order',
     ],
-    [
-        'label' => 'Keranjang',
-        'url' => 'cart',
-    ],
 ];
 ?>
 
