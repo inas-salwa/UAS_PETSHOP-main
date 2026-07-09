@@ -49,10 +49,9 @@ class Product extends Model
 
     public function store($data, $file)
     {
-
         $image = $this->uploadImage($file);
 
-        if($image == false){
+        if ($image === false) {
             return false;
         }
 
@@ -78,7 +77,6 @@ class Product extends Model
         $stmt = $this->db->getConnection()->prepare($sql);
 
         return $stmt->execute([
-
             $data['category_id'],
             $data['name'],
             $slug,
@@ -88,38 +86,36 @@ class Product extends Model
             $data['weight'],
             $image,
             1
-
         ]);
-
     }
 
     public function updateProduct($id, $data, $file)
     {
-
         $produk = $this->find($id);
 
-        if(!$produk){
+        if (!$produk) {
             return false;
         }
 
         $gambar = $produk['image'];
 
-        if($file['image']['error']==0){
+        if (!empty($file['image']['name']) && $file['image']['error'] == 0) {
 
-            if(file_exists("../storage/produk/".$gambar)){
+            $newImage = $this->uploadImage($file);
 
-                unlink("../storage/produk/".$gambar);
+            if ($newImage !== false) {
 
+                if ($gambar && file_exists(BASE_PATH . "/public/assets/images/products/" . $gambar)) {
+                    unlink(BASE_PATH . "/public/assets/images/products/" . $gambar);
+                }
+
+                $gambar = $newImage;
             }
-
-            $gambar = $this->uploadImage($file);
-
         }
 
         $slug = $this->createSlug($data['name']);
 
         $sql = "UPDATE products SET
-
                 category_id=?,
                 name=?,
                 slug=?,
@@ -129,13 +125,11 @@ class Product extends Model
                 weight=?,
                 image=?,
                 is_active=?
-
                 WHERE id=?";
 
         $stmt = $this->db->getConnection()->prepare($sql);
 
         return $stmt->execute([
-
             $data['category_id'],
             $data['name'],
             $slug,
@@ -146,32 +140,24 @@ class Product extends Model
             $gambar,
             $data['is_active'],
             $id
-
         ]);
-
     }
 
     public function deleteProduct($id)
     {
-
         $produk = $this->find($id);
 
-        if(!$produk){
-
+        if (!$produk) {
             return false;
-
         }
 
-        if($produk['image'] != ""){
+        if (!empty($produk['image'])) {
 
-            $path = "../storage/produk/".$produk['image'];
+            $path = BASE_PATH . "/public/assets/images/products/" . $produk['image'];
 
-            if(file_exists($path)){
-
+            if (file_exists($path)) {
                 unlink($path);
-
             }
-
         }
 
         $stmt = $this->db->getConnection()->prepare("
@@ -180,68 +166,48 @@ class Product extends Model
         ");
 
         return $stmt->execute([$id]);
-
     }
 
     private function uploadImage($file)
     {
-
-        if($file['image']['error'] != 0){
-
+        if (empty($file['image']['name']) || $file['image']['error'] != 0) {
             return false;
-
         }
 
         $nama = $file['image']['name'];
         $tmp = $file['image']['tmp_name'];
         $size = $file['image']['size'];
 
-        $ext = strtolower(pathinfo($nama,PATHINFO_EXTENSION));
+        $ext = strtolower(pathinfo($nama, PATHINFO_EXTENSION));
 
-        $allow = [
+        $allow = ['jpg', 'jpeg', 'png', 'webp'];
 
-            'jpg',
-            'jpeg',
-            'png',
-            'webp'
-
-        ];
-
-        if(!in_array($ext,$allow)){
-
+        if (!in_array($ext, $allow)) {
             return false;
-
         }
 
-        if($size > 2097152){
-
+        if ($size > 2097152) {
             return false;
-
         }
 
-        $newName = uniqid().".".$ext;
+        $newName = uniqid() . "." . $ext;
 
-        move_uploaded_file(
-
+        $uploaded = move_uploaded_file(
             $tmp,
-
-            "../storage/produk/".$newName
-
+            BASE_PATH . "/public/assets/images/products/" . $newName
         );
 
-        return $newName;
+        if (!$uploaded) {
+            return false;
+        }
 
+        return $newName;
     }
 
     private function createSlug($text)
     {
-
         $text = strtolower($text);
-
-        $text = preg_replace('/[^a-z0-9]+/','-',$text);
-
-        return trim($text,'-');
-
+        $text = preg_replace('/[^a-z0-9]+/', '-', $text);
+        return trim($text, '-');
     }
-
 }

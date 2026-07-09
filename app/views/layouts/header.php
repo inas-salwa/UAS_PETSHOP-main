@@ -43,26 +43,30 @@ if ($isLoggedIn) {
             </a>
 
             <div class="navbar-menu">
-                <?php if ($isLoggedIn): ?>
-                    <a class="<?= strpos($currentUrl, 'product') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=product">Produk</a>
-                    <?php if ($isAdmin): ?>
-                        <a class="<?= strpos($currentUrl, 'category') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=category">Kategori</a>
-                    <?php endif; ?>
-                    <a class="<?= strpos($currentUrl, 'cart') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=cart">
-                        Keranjang
-                        <?php if ($cartCount > 0): ?>
-                            <span class="nav-badge"><?= $cartCount ?></span>
-                        <?php endif; ?>
-                    </a>
-                    <span class="navbar-user">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-                    <a class="btn-logout" href="<?= BASE_URL ?>index.php?url=auth/logout">Logout</a>
-                <?php else: ?>
-                    <a href="<?= BASE_URL ?>index.php?url=auth/login">Login</a>
-                    <a href="<?= BASE_URL ?>index.php?url=auth/register">Daftar</a>
-                <?php endif; ?>
+    <?php if ($isLoggedIn): ?>
+        <a class="<?= strpos($currentUrl, 'product') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=product">Produk</a>
+        <?php if ($isAdmin): ?>
+            <a class="<?= strpos($currentUrl, 'category') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=category">Kategori</a>
+        <?php endif; ?>
+        <a class="<?= strpos($currentUrl, 'order') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=order">Pesanan Saya</a>
+        <a class="<?= strpos($currentUrl, 'cart') === 0 ? 'is-active' : '' ?>" href="<?= BASE_URL ?>index.php?url=cart">
+            Keranjang
+            <?php if ($cartCount > 0): ?>
+                <span class="nav-badge"><?= $cartCount ?></span>
+            <?php endif; ?>
+        </a>
+        <span class="navbar-user">Hi, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
+        <a class="btn-logout" href="<?= BASE_URL ?>index.php?url=auth/logout">Logout</a>
+   <?php else: ?>
+        <a href="<?= BASE_URL ?>index.php?url=auth/login">Login</a>
+        <a href="<?= BASE_URL ?>index.php?url=auth/register">Daftar</a>
+    <?php endif; ?>
             </div>
         </div>
     </nav>
+
+    <div class="app-shell">
+</div>
 
     <div class="app-shell">
         <?php if ($isAdmin): ?>

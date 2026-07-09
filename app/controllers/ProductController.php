@@ -51,7 +51,7 @@ class ProductController extends Controller
         if ($result) {
             $_SESSION['success'] = "Produk berhasil ditambahkan.";
         } else {
-            $_SESSION['error'] = "Produk gagal ditambahkan.";
+            $_SESSION['error'] = "Produk gagal ditambahkan. Detail: " . $this->productModel->getUploadError();
         }
 
         header("Location: " . BASE_URL . "index.php?url=product");

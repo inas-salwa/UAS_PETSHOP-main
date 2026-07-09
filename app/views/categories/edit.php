@@ -25,7 +25,7 @@
 
                 <div class="card-body">
 
-                    <form action="<?= BASE_URL; ?>category/update/<?= $category['id']; ?>" method="POST">
+                    <form action="<?= BASE_URL; ?>index.php?url=category/store" method="POST">
 
                         <div class="mb-3">
                             <label class="form-label">

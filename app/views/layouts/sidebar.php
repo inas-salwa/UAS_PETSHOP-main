@@ -11,6 +11,10 @@ $menus = [
         'url' => 'category',
     ],
     [
+        'label' => 'Pesanan',
+        'url' => 'order',
+    ],
+    [
         'label' => 'Keranjang',
         'url' => 'cart',
     ],

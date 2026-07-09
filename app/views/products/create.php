@@ -21,7 +21,7 @@
 
         <div class="card-body">
 
-            <form action="<?= BASE_URL; ?>product/store"
+            <form action="<?= BASE_URL; ?>index.php?url=product/store"
                   method="POST"
                   enctype="multipart/form-data">
 

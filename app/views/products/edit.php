@@ -21,9 +21,9 @@
 
         <div class="card-body">
 
-            <form action="<?= BASE_URL; ?>product/update/<?= $product['id']; ?>"
-                  method="POST"
-                  enctype="multipart/form-data">
+            <form action="<?= BASE_URL; ?>index.php?url=product/update/<?= $product['id']; ?>"
+                method="POST"
+                enctype="multipart/form-data">
 
                 <!-- Nama Produk -->
                 <div class="mb-3">
@@ -180,7 +180,7 @@
                     <?php if(!empty($product['image'])): ?>
 
                         <img
-                            src="<?= BASE_URL; ?>../storage/produk/<?= $product['image']; ?>"
+                         src="<?= BASE_URL; ?>assets/images/products/<?= $product['image']; ?>"
                             class="img-thumbnail"
                             width="220"
                             id="oldPreview">
